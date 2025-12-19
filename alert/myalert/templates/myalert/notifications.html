@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Notifications - RMA Emergency Alert</title>
+  {% load static %}
+  <style>
+    /* Include all styles from your admin dashboard */
+    body {
+      margin: 0;
+      font-family: Arial;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-color: #f0f0f0;
+    }
+
+    header {
+      background-color: green;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo img {
+      height: 60px;
+    }
+
+    .search-logout {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .search-logout input[type="text"] {
+      padding: 8px;
+      border-radius: 4px;
+      border: none;
+      width: 200px;
+    }
+
+    .search-logout a {
+      background-color: white;
+      color: green;
+      padding: 8px 12px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 4px;
+    }
+
+    .dashboard {
+      display: flex;
+      flex: 1;
+    }
+
+    .sidebar {
+      width: 220px;
+      background-color: #e6e6e6;
+      padding: 20px;
+      height: 100%;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 12px 15px;
+      margin: 8px 0;
+      background-color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      transition: 0.3s;
+      border: 1px solid #ccc;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: green;
+      color: white;
+      border-color: green;
+    }
+
+    .main {
+      flex: 1;
+      padding: 30px;
+      background-color: #f9f9f9;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+
+    .location-button {
+      display: inline-block;
+      background-color: green;
+      color: white;
+      padding: 10px 20px;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    footer {
+      background-color: #222;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="{% static 'myalert/images/rma_logo.png' %}" alt="RMA Logo">
+      <strong>RMA EMERGENCY ALERT</strong>
+    </div>
+    <div class="search-logout">
+      <input type="text" placeholder="Search...">
+      <a href="/logout/">Logout</a>
+    </div>
+  </header>
+
+  <div class="dashboard">
+    <div class="sidebar">
+      <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+      <a href="{% url 'cadets' %}">Cadets</a>
+      <a href="{% url 'statistics' %}">Statistics</a>
+      <a href="{% url 'notifications' %}" class="active">Notifications</a>
+      <a href="{% url 'staff' %}">Other Staff</a>
+      <a href="{% url 'settings' %}">Settings</a>
+    </div>
+
+    <div class="main">
+      <h2>Notifications</h2>
+
+      <div class="card">🚨 Road accident victim with heavy bleeding – Remera <em>(5 mins ago)</em></div>
+      <div class="card">🔔 Family Issues Reports 👨‍👩‍👧‍👦 <em>(2 new messages)</em></div>
+      <div class="card">👨‍👦 Rene Ishimwe reported the death of his parent</div>
+      <div class="card">🚑 Ambulance request pending — action required</div>
+
+      <a href="{% url 'locations' %}" class="location-button">View Locations</a>
+    </div>
+  </div>
+
+  <footer>
+    © RMA All rights reserved — rmagako@gmail.com
+  </footer>
+
+</body>
+</html>

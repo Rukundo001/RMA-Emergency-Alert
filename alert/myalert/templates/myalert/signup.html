@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RMA Emergency Alert - Signup</title>
+  {% load static %}
+  <style>
+    body { font-family: Arial; background-color: #f0f0f0; margin: 0; padding: 0; }
+    header { background-color: green; color: white; padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { display: flex; align-items: center; }
+    .logo img { height: 60px; margin-right: 15px; }
+    nav a { color: white; margin: 0 10px; text-decoration: none; font-weight: bold; }
+    .container { max-width: 500px; margin: 50px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    h2 { text-align: center; color: green; }
+    input, select { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+    .radio-group { display: flex; justify-content: space-around; margin: 10px 0; }
+    button { width: 100%; padding: 10px; background-color: green; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    .links { text-align: center; margin-top: 15px; }
+    .links a { color: green; text-decoration: none; margin: 0 10px; }
+    footer { text-align: center; margin-top: 50px; color: #555; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="{% static 'myalert/images/rma_logo.png' %}" alt="RMA Logo">
+      <strong>RMA EMERGENCY ALERT</strong>
+    </div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Contacts</a>
+      <a href="/login/">Login/Register</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Register Now</h2>
+    <form method="POST">
+      {% csrf_token %}
+      <label>First Names:</label>
+      <input type="text" name="first_name" required>
+
+      <label>Other Names:</label>
+      <input type="text" name="other_name" required>
+
+      <label>Sex:</label>
+      <div class="radio-group">
+        <label><input type="radio" name="sex" value="Male" required> Male</label>
+        <label><input type="radio" name="sex" value="Female" required> Female</label>
+      </div>
+
+      <label>Faculty:</label>
+      <input type="text" name="faculty" required>
+
+      <label>Email:</label>
+      <input type="email" name="email" required>
+
+      <label>Phone number:</label>
+      <input type="text" name="phone" required>
+
+      <label>Password:</label>
+      <input type="password" name="password" required>
+
+      <label>Confirm password:</label>
+      <input type="password" name="confirm" required>
+
+      <button type="submit">Register Now</button>
+    </form>
+    <div class="links">
+      Already have an account? <a href="/login/">Login</a>
+    </div>
+  </div>
+
+  <footer>
+    © RMA All rights reserved — rmagako@gmail.com
+  </footer>
+</body>
+</html>

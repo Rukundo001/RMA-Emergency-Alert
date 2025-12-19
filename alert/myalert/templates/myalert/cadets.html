@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadets - RMA Emergency Alert</title>
+  {% load static %}
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-color: #f0f0f0;
+    }
+
+    header {
+      background-color: green;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo img {
+      height: 60px;
+    }
+
+    .search-logout {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .search-logout input[type="text"] {
+      padding: 8px;
+      border-radius: 4px;
+      border: none;
+      width: 200px;
+    }
+
+    .search-logout a {
+      background-color: white;
+      color: green;
+      padding: 8px 12px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 4px;
+    }
+
+    .dashboard {
+      display: flex;
+      flex: 1;
+    }
+
+    .sidebar {
+      width: 220px;
+      background-color: #e6e6e6;
+      padding: 20px;
+      height: 100%;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 12px 15px;
+      margin: 8px 0;
+      background-color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      transition: 0.3s;
+      border: 1px solid #ccc;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: green;
+      color: white;
+      border-color: green;
+    }
+
+    .main {
+      flex: 1;
+      padding: 30px;
+      background-color: #f9f9f9;
+    }
+
+    #searchInput {
+      width: 300px;
+      padding: 10px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+
+    th {
+      background-color: green;
+      color: white;
+    }
+
+    .action-buttons button {
+      margin-right: 8px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .delete-btn {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    .save-btn {
+      background-color: green;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    .add-btn {
+      background-color: #007bff;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    footer {
+      background-color: #222;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: auto;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="{% static 'myalert/images/rma_logo.png' %}" alt="RMA Logo">
+    <strong>RMA EMERGENCY ALERT</strong>
+  </div>
+  <div class="search-logout">
+    <input type="text" placeholder="Search...">
+    <a href="/logout/">Logout</a>
+  </div>
+</header>
+
+<div class="dashboard">
+  <div class="sidebar">
+    <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+    <a href="{% url 'cadets' %}" class="active">Cadets</a>
+    <a href="{% url 'statistics' %}">Statistics</a>
+    <a href="{% url 'notifications' %}">Notifications</a>
+    <a href="{% url 'staff' %}">Other Staff</a>
+    <a href="{% url 'settings' %}">Settings</a>
+  </div>
+
+  <div class="main">
+    <h2>Cadets</h2>
+
+    <!-- ✅ SEARCH BAR -->
+    <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Search cadets...">
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <button type="button" class="add-btn" onclick="addRow()">Add +</button>
+
+      <table id="cadetTable">
+        <thead>
+          <tr>
+            <th>Names</th>
+            <th>Intake</th>
+            <th>Location</th>
+            <th>Issues</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for cadet in cadets %}
+          <tr>
+            <td><input type="text" name="name" value="{{ cadet.name }}"></td>
+            <td><input type="text" name="intake" value="{{ cadet.intake }}"></td>
+            <td><input type="text" name="location" value="{{ cadet.location }}"></td>
+
+            <td>
+              <select name="issue">
+                <option value="Accident in road" {% if cadet.issue == "Accident in road" %}selected{% endif %}>Accident in road</option>
+                <option value="Family issues" {% if cadet.issue == "Family" %}selected{% endif %}>Family issues</option>
+                <option value="Medical emergency" {% if cadet.issue == "Medical emergency" %}selected{% endif %}>Medical emergency</option>
+                <option value="Death report" {% if cadet.issue == "Death report" %}selected{% endif %}>Death report</option>
+                <option value="Fire outbreak" {% if cadet.issue == "Fire outbreak" %}selected{% endif %}>Fire outbreak</option>
+                <option value="Other" {% if cadet.issue == "Other" %}selected{% endif %}>Other</option>
+              </select>
+            </td>
+
+            <td class="action-buttons">
+              <button type="button" class="delete-btn" onclick="deleteRow(this)">Delete</button>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <button type="submit" class="save-btn">Save Changes</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  © RMA All rights reserved — rmagako@gmail.com
+</footer>
+
+<script>
+  function addRow() {
+    const table = document.getElementById('cadetTable').getElementsByTagName('tbody')[0];
+    const newRow = table.insertRow();
+    newRow.innerHTML = `
+      <td><input type="text" name="name" placeholder="Name"></td>
+      <td><input type="text" name="intake" placeholder="Intake"></td>
+      <td><input type="text" name="location" placeholder="Location"></td>
+      <td>
+        <select name="issue">
+          <option value="Accident in road">Accident in road</option>
+          <option value="Family issues">Family issues</option>
+          <option value="Medical emergency">Medical emergency</option>
+          <option value="Death report">Death report</option>
+          <option value="Fire outbreak">Fire outbreak</option>
+          <option value="Other">Other</option>
+        </select>
+      </td>
+      <td class="action-buttons">
+        <button type="button" class="delete-btn" onclick="deleteRow(this)">Delete</button>
+      </td>
+    `;
+  }
+
+  function deleteRow(button) {
+    const row = button.closest('tr');
+    row.remove();
+  }
+
+  // ✅ SEARCH / FILTER FUNCTION
+  function filterTable() {
+    const input = document.getElementById("searchInput").value.toLowerCase();
+    const rows = document.querySelectorAll("#cadetTable tbody tr");
+
+    rows.forEach(row => {
+      const text = row.innerText.toLowerCase();
+      row.style.display = text.includes(input) ? "" : "none";
+    });
+  }
+</script>
+
+</body>
+</html>

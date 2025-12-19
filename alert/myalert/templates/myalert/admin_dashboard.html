@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - RMA Emergency Alert</title>
+  {% load static %}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-color: #f0f0f0;
+    }
+
+    /* HEADER */
+    header {
+      background-color: green;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo img {
+      height: 60px;
+    }
+
+    .search-logout {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .search-logout input[type="text"] {
+      padding: 8px;
+      border-radius: 4px;
+      border: none;
+      width: 200px;
+    }
+
+    .search-logout a {
+      background-color: white;
+      color: green;
+      padding: 8px 12px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 4px;
+    }
+
+    /* DASHBOARD LAYOUT */
+    .dashboard {
+      display: flex;
+      flex: 1;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 220px;
+      background-color: #e6e6e6;
+      padding: 20px;
+      height: 100%;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 12px 15px;
+      margin: 8px 0;
+      background-color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      transition: 0.3s;
+      border: 1px solid #ccc;
+    }
+
+    .sidebar a:hover {
+      background-color: green;
+      color: white;
+      border-color: green;
+    }
+
+    .sidebar a.active {
+      background-color: green;
+      color: white;
+      border-color: green;
+    }
+
+    /* MAIN CONTENT */
+    .main {
+      flex: 1;
+      padding: 30px;
+      background-color: #f9f9f9;
+    }
+
+    .stats {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      flex: 1;
+      text-align: center;
+    }
+
+    .notifications {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      margin-top: 30px;
+    }
+
+    footer {
+      background-color: #222;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <img src="{% static 'myalert/images/rma_logo.png' %}" alt="RMA Logo">
+      <strong>RMA EMERGENCY ALERT</strong>
+    </div>
+
+    <div class="search-logout">
+      <input type="text" placeholder="Search...">
+      <a href="{% url 'logout' %}">Logout</a>
+    </div>
+  </header>
+
+  <!-- DASHBOARD BODY -->
+  <div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <a href="{% url 'admin_dashboard' %}" class="{% if request.path == '/admin-dashboard/' %}active{% endif %}">Dashboard</a>
+      <a href="{% url 'cadets' %}" class="{% if request.path == '/cadets/' %}active{% endif %}">Cadets</a>
+      <a href="{% url 'statistics' %}" class="{% if request.path == '/statistics/' %}active{% endif %}">Statistics</a>
+      <a href="{% url 'notifications' %}" class="{% if request.path == '/notifications/' %}active{% endif %}">Notifications</a>
+      <a href="{% url 'staff' %}" class="{% if request.path == '/staff/' %}active{% endif %}">Other Staff</a>
+      <a href="{% url 'settings' %}" class="{% if request.path == '/settings/' %}active{% endif %}">Settings</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+      <p>Welcome to RMA Emergency alert! You logged in as administrator</p>
+
+      <!-- STATS CARDS -->
+      <div class="stats">
+        <div class="card">
+          <h3>Total Cadets</h3>
+          <p>1027</p>
+        </div>
+
+        <div class="card">
+          <h3>Total Cases</h3>
+          <p>47</p>
+        </div>
+      </div>
+
+      <!-- GRAPH -->
+      <div class="card">
+        <h3>Cadets per Case Type</h3>
+        <canvas id="casesChart" style="width:100%; height:300px;"></canvas>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div class="notifications">
+  <h3>Notifications</h3>
+  <ul id="notif-list"></ul>
+</div>
+
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    © RMA All rights reserved — rmagako@gmail.com
+  </footer>
+
+  <!-- CHART SCRIPT -->
+  <script>
+    const ctx = document.getElementById('casesChart').getContext('2d');
+
+    const casesChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Accidents', 'Medical', 'Rescue', 'Fire', 'Other'],
+        datasets: [{
+          label: 'Number of Cadets',
+          data: [12, 19, 7, 5, 4],
+          backgroundColor: 'rgba(0, 128, 0, 0.7)',
+          borderColor: 'green',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: { color: '#333' }
+          },
+          x: {
+            ticks: { color: '#333' }
+          }
+        }
+      }
+    });
+
+    /* ✅ REAL-TIME NOTIFICATIONS */
+    async function loadNotifications() {
+      try {
+        const res = await fetch('/api/notifications/');
+        const data = await res.json();
+
+        const list = document.getElementById('notif-list');
+        list.innerHTML = '';
+
+        data.forEach(n => {
+          const li = document.createElement('li');
+          li.textContent = `${n.timestamp} — ${n.message}`;
+          list.appendChild(li);
+        });
+      } catch (error) {
+        console.error('Failed to load notifications');
+      }
+    }
+
+    // Load immediately and refresh every 5 seconds
+    loadNotifications();
+    setInterval(loadNotifications, 5000);
+  </script>
+
+</body>
+</html>

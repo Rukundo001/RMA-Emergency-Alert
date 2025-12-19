@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Settings - RMA Emergency Alert</title>
+  {% load static %}
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-color: #f0f0f0;
+    }
+
+    header {
+      background-color: green;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo img {
+      height: 60px;
+    }
+
+    .search-logout {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .search-logout input[type="text"] {
+      padding: 8px;
+      border-radius: 4px;
+      border: none;
+      width: 200px;
+    }
+
+    .search-logout a {
+      background-color: white;
+      color: green;
+      padding: 8px 12px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 4px;
+    }
+
+    .dashboard {
+      display: flex;
+      flex: 1;
+    }
+
+    .sidebar {
+      width: 220px;
+      background-color: #e6e6e6;
+      padding: 20px;
+      height: 100%;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 12px 15px;
+      margin: 8px 0;
+      background-color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      transition: 0.3s;
+      border: 1px solid #ccc;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: green;
+      color: white;
+      border-color: green;
+    }
+
+    .main {
+      flex: 1;
+      padding: 30px;
+      background-color: #f9f9f9;
+    }
+
+    .settings-list {
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    .settings-list ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .settings-list li {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      font-weight: bold;
+    }
+
+    footer {
+      background-color: #222;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="{% static 'myalert/images/rma_logo.png' %}" alt="RMA Logo">
+      <strong>RMA EMERGENCY ALERT</strong>
+    </div>
+    <div class="search-logout">
+      <input type="text" placeholder="Search...">
+      <a href="/logout/">Logout</a>
+    </div>
+  </header>
+
+  <div class="dashboard">
+    <div class="sidebar">
+      <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+      <a href="{% url 'cadets' %}">Cadets</a>
+      <a href="{% url 'statistics' %}">Statistics</a>
+      <a href="{% url 'notifications' %}">Notifications</a>
+      <a href="{% url 'staff' %}">Other Staff</a>
+      <a href="{% url 'settings' %}" class="active">Settings</a>
+    </div>
+
+    <div class="main">
+      <h2>Settings</h2>
+
+      <div class="settings-list">
+        <ul>
+          <li>⚙️ Change system configurations</li>
+          <li>🚨 Manage emergency categories</li>
+          <li>📞 Update contact information</li>
+          <li>👥 Modify user roles (Admin, Officials, Cadets)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © RMA All rights reserved — rmagako@gmail.com
+  </footer>
+
+</body>
+</html>

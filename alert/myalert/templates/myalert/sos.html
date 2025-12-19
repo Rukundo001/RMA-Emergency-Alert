@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RMA Emergency Alert</title>
+  {% load static %}
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+    header { background-color: green; color: white; padding: 30px 20px; display: flex; justify-content: space-between; align-items: center; }
+    nav a { color: white; margin: 0 10px; text-decoration: none; font-weight: bold; }
+    .logo { display: flex; align-items: center; }
+    .logo img { height: 60px; margin-right: 15px; }
+    .main { display: flex; justify-content: space-around; align-items: center; height: 80vh; background-color: #f0f0f0; }
+    .sos, .report { text-align: center; }
+    .sos button { background-color: red; color: white; font-size: 24px; padding: 80px 250px; border: none; border-radius: 10px; cursor: pointer; }
+    .report button { background-color: green; color: white; font-size: 18px; padding: 15px 30px; border: none; border-radius: 10px; cursor: pointer; }
+    footer { background-color: #222; color: white; text-align: center; padding: 30px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <!-- Logo image -->
+      <img src="{% static 'myalert/images/rma_logo.png' %}" alt="RMA Logo" style="height:60px; margin-right:15px;">
+
+      <strong>RMA EMERGENCY ALERT</strong>
+    </div>
+    <nav>
+      <a href="{% url 'sos_page' %}">Home</a>
+      <a href="{% url 'about' %}">About</a>
+      <a href="{% url 'contact' %}">Contacts</a>
+      <a href="{% url 'login' %}">Logout</a>
+    
+    </nav>
+  </header>
+
+  <div class="main">
+    <div class="sos">
+      <p>⬆️ In case of any Emergency press here</p>
+      <button id="sos">SOS BUTTON</button>
+    </div>
+    <div class="report">
+      <h3>Other issues</h3>
+      <p>⬆️</p>
+      <button onclick="window.location.href='/report/'">REPORT YOUR ISSUES</button>
+    </div>
+  </div>
+
+  <footer>
+    © RMA All rights reserved — rmagako@gmail.com
+  </footer>
+
+  <script>
+document.getElementById('sos').addEventListener('click', () => {
+  if (!navigator.geolocation) return alert('Geolocation not supported');
+
+  navigator.geolocation.getCurrentPosition(async pos => {
+    const body = {
+      description: 'Emergency SOS triggered',
+      latitude: pos.coords.latitude,
+      longitude: pos.coords.longitude
+    };
+
+    const res = await fetch('/api/sos/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+
+    alert(res.ok ? '🚨 SOS sent successfully!' : '❌ Failed to send SOS');
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Other Staff - RMA Emergency Alert</title>
+  {% load static %}
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-color: #f0f0f0;
+    }
+
+    header {
+      background-color: green;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo img {
+      height: 60px;
+    }
+
+    .search-logout {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .search-logout input[type="text"] {
+      padding: 8px;
+      border-radius: 4px;
+      border: none;
+      width: 200px;
+    }
+
+    .search-logout a {
+      background-color: white;
+      color: green;
+      padding: 8px 12px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 4px;
+    }
+
+    .dashboard {
+      display: flex;
+      flex: 1;
+    }
+
+    .sidebar {
+      width: 220px;
+      background-color: #e6e6e6;
+      padding: 20px;
+      height: 100%;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 12px 15px;
+      margin: 8px 0;
+      background-color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      transition: 0.3s;
+      border: 1px solid #ccc;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: green;
+      color: white;
+      border-color: green;
+    }
+
+    .main {
+      flex: 1;
+      padding: 30px;
+      background-color: #f9f9f9;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+
+    th {
+      background-color: green;
+      color: white;
+    }
+
+    .action-buttons button {
+      margin-right: 8px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .delete-btn {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    .save-btn {
+      background-color: green;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    .add-btn {
+      background-color: #007bff;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    footer {
+      background-color: #222;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="{% static 'myalert/images/rma_logo.png' %}" alt="RMA Logo">
+      <strong>RMA EMERGENCY ALERT</strong>
+    </div>
+    <div class="search-logout">
+      <input type="text" placeholder="Search...">
+      <a href="/logout/">Logout</a>
+    </div>
+  </header>
+
+  <div class="dashboard">
+    <div class="sidebar">
+      <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+      <a href="{% url 'cadets' %}">Cadets</a>
+      <a href="{% url 'statistics' %}">Statistics</a>
+      <a href="{% url 'notifications' %}">Notifications</a>
+      <a href="{% url 'staff' %}" class="active">Other Staff</a>
+      <a href="{% url 'settings' %}">Settings</a>
+    </div>
+
+    <div class="main">
+      <h2>Other Staff</h2>
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <button type="button" class="add-btn" onclick="addRow()">Add Staff</button>
+
+        <table id="staffTable">
+          <thead>
+            <tr>
+              <th>Names</th>
+              <th>Role</th>
+              <th>Phone Number</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for staff in staff_list %}
+            <tr>
+              <td><input type="text" name="name" value="{{ staff.name }}"></td>
+              <td><input type="text" name="role" value="{{ staff.role }}"></td>
+              <td><input type="text" name="phone" value="{{ staff.phone }}"></td>
+              <td class="action-buttons">
+                <button type="button" class="delete-btn" onclick="deleteRow(this)">Delete</button>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <button type="submit" class="save-btn">Save Changes</button>
+      </form>
+
+    </div>
+  </div>
+
+  <footer>
+    © RMA All rights reserved — rmagako@gmail.com
+  </footer>
+
+  <script>
+    function addRow() {
+      const table = document.getElementById('staffTable').getElementsByTagName('tbody')[0];
+      const newRow = table.insertRow();
+      newRow.innerHTML = `
+        <td><input type="text" name="name" placeholder="Name"></td>
+        <td><input type="text" name="role" placeholder="Role"></td>
+        <td><input type="text" name="phone" placeholder="Phone"></td>
+        <td class="action-buttons">
+          <button type="button" class="delete-btn" onclick="deleteRow(this)">Delete</button>
+        </td>
+      `;
+    }
+
+    function deleteRow(button) {
+      const row = button.closest('tr');
+      row.remove();
+    }
+  </script>
+
+</body>
+</html>
